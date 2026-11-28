@@ -1,3 +1,4 @@
 logs/
 *_backup.py
 *.pdf
+app_backup.*

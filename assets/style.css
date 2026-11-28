@@ -1,0 +1,264 @@
+
+/* BIGGER SIDEBAR NAVIGATION TEXT */
+[data-testid="stSidebarNav"] a {
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    padding: 13px 12px !important;
+    min-height: 48px;
+}
+
+[data-testid="stSidebarNav"] a span {
+    font-size: 17px !important;
+    font-weight: 700 !important;
+}
+
+/* SIDEBAR TEXT */
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label {
+    font-size: 16px !important;
+}
+
+/* BIGGER MAIN HEADINGS */
+h1 {
+    font-size: 36px !important;
+}
+
+h2 {
+    font-size: 28px !important;
+}
+
+h3 {
+    font-size: 22px !important;
+}
+
+/* BIGGER KPI VALUES */
+[data-testid="stMetricLabel"] {
+    font-size: 16px !important;
+}
+
+[data-testid="stMetricValue"] {
+    font-size: 30px !important;
+    font-weight: 800 !important;
+}
+
+[data-testid="stMetricDelta"] {
+    font-size: 14px !important;
+}
+
+/* BIGGER TABLE DATA */
+[data-testid="stDataFrame"] {
+    font-size: 16px !important;
+}
+
+/* BIGGER NORMAL TEXT */
+.stMarkdown p,
+.stMarkdown li {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* BIGGER INPUT LABELS */
+.stTextInput label,
+.stSelectbox label,
+.stNumberInput label,
+.stSlider label {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+}
+
+/* BIGGER BUTTON TEXT */
+.stButton button,
+.stDownloadButton button {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+}
+
+/* =================================
+   BIZINSIGHT AI - PREMIUM SAAS UI
+================================= */
+
+:root {
+    --accent: #8b5cf6;
+    --cyan: #22d3ee;
+    --glass: rgba(255,255,255,0.075);
+    --glass-border: rgba(255,255,255,0.15);
+}
+
+/* BACKGROUND */
+.stApp {
+    background:
+        radial-gradient(ellipse at 15% 10%, rgba(91,65,190,.28), transparent 40%),
+        radial-gradient(ellipse at 85% 15%, rgba(14,165,233,.20), transparent 40%),
+        linear-gradient(135deg,#080d1c,#10172b 55%,#111b35) !important;
+}
+
+/* MAIN CONTENT */
+.main .block-container {
+    max-width: 1550px;
+    padding: 2.5rem 3rem;
+}
+
+/* SIDEBAR */
+[data-testid="stSidebar"] {
+    background: rgba(9,15,32,.78) !important;
+    backdrop-filter: blur(24px);
+    border-right: 1px solid var(--glass-border);
+}
+
+[data-testid="stSidebarNav"] a {
+    border-radius: 12px !important;
+    padding: 14px 12px !important;
+    margin: 5px 7px !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    transition: all .25s ease;
+}
+
+[data-testid="stSidebarNav"] a:hover {
+    background: rgba(139,92,246,.20) !important;
+    transform: translateX(4px);
+}
+
+/* HEADINGS */
+h1 {
+    color: #ffffff !important;
+    font-size: 36px !important;
+    font-weight: 800 !important;
+    letter-spacing: -.7px;
+}
+
+h2 {
+    color: #c4b5fd !important;
+    font-size: 27px !important;
+    font-weight: 750 !important;
+}
+
+h3 {
+    color: #e0e7ff !important;
+    font-size: 21px !important;
+}
+
+/* GLASS METRIC CARDS */
+[data-testid="stMetric"] {
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.12),
+        rgba(255,255,255,.035)
+    ) !important;
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 24px !important;
+    box-shadow: 0 12px 35px rgba(0,0,0,.20);
+    transition: all .25s ease;
+}
+
+[data-testid="stMetric"]:hover {
+    border-color: rgba(34,211,238,.55);
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(34,211,238,.10);
+}
+
+[data-testid="stMetricLabel"] {
+    color: #cbd5e1 !important;
+    font-size: 15px !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: #67e8f9 !important;
+    font-size: 30px !important;
+    font-weight: 800 !important;
+}
+
+/* CONTAINERS */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: rgba(255,255,255,.045);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 12px;
+}
+
+/* BUTTONS */
+.stButton > button,
+.stDownloadButton > button {
+    background: linear-gradient(120deg,#7652e8,#287fe8) !important;
+    color: white !important;
+    border: 1px solid rgba(255,255,255,.22) !important;
+    border-radius: 12px !important;
+    padding: 11px 22px !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    transition: all .25s ease;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+    box-shadow: 0 8px 25px rgba(99,102,241,.35);
+    transform: translateY(-2px);
+}
+
+/* INPUTS */
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea {
+    background: rgba(255,255,255,.07) !important;
+    color: white !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 11px !important;
+}
+
+/* SELECT BOX */
+[data-baseweb="select"] > div {
+    background: rgba(255,255,255,.08) !important;
+    border-color: var(--glass-border) !important;
+    border-radius: 11px !important;
+}
+
+/* DATA TABLE */
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+/* CHARTS */
+[data-testid="stPlotlyChart"] {
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 18px;
+    padding: 8px;
+}
+
+/* ALERTS */
+[data-testid="stAlert"] {
+    border-radius: 13px;
+}
+
+/* DIVIDERS */
+hr {
+    border-color: rgba(255,255,255,.12);
+}
+
+/* TEXT */
+.stMarkdown p,
+.stMarkdown li {
+    color: #d5deef;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #6552ad;
+    border-radius: 10px;
+}
+
+/* FOOTER */
+footer {
+    visibility: hidden;
+}
+

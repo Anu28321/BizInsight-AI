@@ -1,0 +1,205 @@
+
+import streamlit as st
+import pandas as pd
+from io import BytesIO
+from datetime import datetime
+
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet
+from reportlab.lib.units import inch
+from reportlab.platypus import (
+    SimpleDocTemplate,
+    Paragraph,
+    Spacer,
+    Table,
+    TableStyle
+)
+
+st.set_page_config(page_title="PDF Business Report", page_icon="📄", layout="wide")
+
+st.title("📄 PDF Business Report")
+st.write("Generate and download a business performance report.")
+
+# Load dataset
+if "business_df" in st.session_state:
+    df = st.session_state.business_df.copy()
+else:
+    df = pd.read_csv("data/sales_data.csv")
+
+if df.empty:
+    st.warning("No data available.")
+    st.stop()
+
+# Calculate metrics
+total_revenue = df["Sales"].sum()
+total_profit = df["Profit"].sum()
+total_orders = len(df)
+total_customers = df["Customer_ID"].nunique()
+
+product_summary = (
+    df.groupby("Product", as_index=False)["Sales"]
+    .sum()
+    .sort_values("Sales", ascending=False)
+)
+
+category_summary = (
+    df.groupby("Category", as_index=False)["Sales"]
+    .sum()
+    .sort_values("Sales", ascending=False)
+)
+
+top_product = product_summary.iloc[0]["Product"]
+top_category = category_summary.iloc[0]["Category"]
+
+# Display report preview
+st.subheader("Business Performance Summary")
+
+col1, col2, col3, col4 = st.columns(4)
+
+col1.metric("Total Revenue", f"Rs. {total_revenue:,.0f}")
+col2.metric("Total Profit", f"Rs. {total_profit:,.0f}")
+col3.metric("Total Orders", total_orders)
+col4.metric("Customers", total_customers)
+
+st.write(f"**Top Selling Product:** {top_product}")
+st.write(f"**Top Performing Category:** {top_category}")
+
+st.subheader("Product Performance")
+st.dataframe(product_summary, use_container_width=True)
+
+st.subheader("Category Performance")
+st.dataframe(category_summary, use_container_width=True)
+
+
+# Generate PDF
+def generate_pdf():
+
+    buffer = BytesIO()
+
+    document = SimpleDocTemplate(
+        buffer,
+        pagesize=A4,
+        rightMargin=40,
+        leftMargin=40,
+        topMargin=40,
+        bottomMargin=40
+    )
+
+    styles = getSampleStyleSheet()
+    elements = []
+
+    elements.append(
+        Paragraph("BizInsight AI - Business Report", styles["Title"])
+    )
+
+    elements.append(Spacer(1, 15))
+
+    elements.append(
+        Paragraph(
+            f"Generated on: {datetime.now().strftime('%d-%m-%Y %H:%M')}",
+            styles["Normal"]
+        )
+    )
+
+    elements.append(Spacer(1, 20))
+
+    elements.append(
+        Paragraph("1. Business Overview", styles["Heading2"])
+    )
+
+    overview_data = [
+        ["Metric", "Value"],
+        ["Total Revenue", f"Rs. {total_revenue:,.2f}"],
+        ["Total Profit", f"Rs. {total_profit:,.2f}"],
+        ["Total Orders", str(total_orders)],
+        ["Total Customers", str(total_customers)],
+        ["Top Product", str(top_product)],
+        ["Top Category", str(top_category)]
+    ]
+
+    overview_table = Table(overview_data, colWidths=[2.5 * inch, 3 * inch])
+
+    overview_table.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), colors.darkblue),
+        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("GRID", (0, 0), (-1, -1), 0.5, colors.grey),
+        ("PADDING", (0, 0), (-1, -1), 8),
+    ]))
+
+    elements.append(overview_table)
+    elements.append(Spacer(1, 20))
+
+    elements.append(
+        Paragraph("2. Product Performance", styles["Heading2"])
+    )
+
+    product_data = [["Product", "Total Sales"]]
+
+    for _, row in product_summary.iterrows():
+        product_data.append([
+            str(row["Product"]),
+            f"Rs. {row['Sales']:,.2f}"
+        ])
+
+    product_table = Table(product_data, colWidths=[2.5 * inch, 3 * inch])
+
+    product_table.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), colors.darkblue),
+        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("GRID", (0, 0), (-1, -1), 0.5, colors.grey),
+        ("PADDING", (0, 0), (-1, -1), 8),
+    ]))
+
+    elements.append(product_table)
+    elements.append(Spacer(1, 20))
+
+    elements.append(
+        Paragraph("3. Category Performance", styles["Heading2"])
+    )
+
+    category_data = [["Category", "Total Sales"]]
+
+    for _, row in category_summary.iterrows():
+        category_data.append([
+            str(row["Category"]),
+            f"Rs. {row['Sales']:,.2f}"
+        ])
+
+    category_table = Table(category_data, colWidths=[2.5 * inch, 3 * inch])
+
+    category_table.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), colors.darkblue),
+        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("GRID", (0, 0), (-1, -1), 0.5, colors.grey),
+        ("PADDING", (0, 0), (-1, -1), 8),
+    ]))
+
+    elements.append(category_table)
+    elements.append(Spacer(1, 20))
+
+    elements.append(
+        Paragraph(
+            "Report generated by BizInsight AI.",
+            styles["Italic"]
+        )
+    )
+
+    document.build(elements)
+
+    buffer.seek(0)
+    return buffer.getvalue()
+
+
+# Download button
+pdf_file = generate_pdf()
+
+st.download_button(
+    label="📥 Download Business Report (PDF)",
+    data=pdf_file,
+    file_name="BizInsight_Business_Report.pdf",
+    mime="application/pdf",
+    use_container_width=True
+)
+
+st.success("Your business report is ready!")

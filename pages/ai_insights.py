@@ -1,7 +1,7 @@
 
 import streamlit as st
 import pandas as pd
-import requests
+from google import genai
 
 st.title("🤖 AI Insights & GenAI Assistant")
 st.write("Understand your business performance and get AI-powered recommendations.")
@@ -16,7 +16,7 @@ if df.empty:
     st.warning("Please upload a valid sales dataset.")
     st.stop()
 
-# Business summary
+# Business Summary
 st.header("📊 Business Summary")
 
 revenue = df["Sales"].sum()
@@ -32,6 +32,7 @@ lowest_product = product_sales.idxmin()
 best_category = category_sales.idxmax()
 
 c1, c2, c3, c4 = st.columns(4)
+
 c1.metric("Total Revenue", f"₹{revenue:,.0f}")
 c2.metric("Total Profit", f"₹{profit:,.0f}")
 c3.metric("Total Orders", orders)
@@ -39,7 +40,7 @@ c4.metric("Customers", customers)
 
 st.divider()
 
-# Business observations
+# Business Observations
 st.header("🔍 Business Observations")
 
 st.write(f"🏆 Best-selling product: **{best_product}**")
@@ -55,7 +56,7 @@ else:
 
 st.divider()
 
-# Recommendations
+# Business Recommendations
 st.header("💡 Business Recommendations")
 
 recommendations = [
@@ -70,9 +71,9 @@ for i, item in enumerate(recommendations, 1):
 
 st.divider()
 
-# GenAI assistant
-st.header("🧠 GenAI Business Intelligence Assistant")
-st.write("Ask questions about your business data.")
+# Gemini AI Assistant
+st.header("🧠 Gemini AI Business Intelligence Assistant")
+st.write("Ask questions about your business data using Gemini AI.")
 
 question = st.text_input(
     "Enter your business question",
@@ -80,8 +81,16 @@ question = st.text_input(
 )
 
 if st.button("✨ Generate AI Insights"):
+
     if not question.strip():
         st.warning("Please enter a business question.")
+
+    elif "GEMINI_API_KEY" not in st.secrets:
+        st.error(
+            "Gemini API key is missing. "
+            "Please configure GEMINI_API_KEY in Streamlit Secrets."
+        )
+
     else:
         business_data = f"""
         Total Revenue: ₹{revenue:,.2f}
@@ -97,9 +106,10 @@ if st.button("✨ Generate AI Insights"):
         """
 
         prompt = f"""
-        You are a Business Intelligence Assistant.
+        You are a professional Business Intelligence Assistant.
 
         Analyse the following business data:
+
         {business_data}
 
         User Question: {question}
@@ -108,40 +118,42 @@ if st.button("✨ Generate AI Insights"):
         1. Business observations
         2. Important findings
         3. Practical recommendations
+        4. Suggestions to improve business performance
 
         Use only the supplied data for factual claims.
-        Do not invent facts or statistics.
+        Do not invent facts, figures, or statistics.
+        Clearly identify suggestions as recommendations.
         """
 
         try:
-            with st.spinner("AI is analysing your business data..."):
-                response = requests.post(
-                    "http://localhost:11434/api/generate",
-                    json={
-                        "model": "llama3.2:1b",
-                        "prompt": prompt,
-                        "stream": False
-                    },
-                    timeout=180
+            with st.spinner("Gemini AI is analysing your business data..."):
+
+                client = genai.Client(
+                    api_key=st.secrets["GEMINI_API_KEY"]
                 )
 
-                response.raise_for_status()
-                result = response.json()["response"]
+                response = client.models.generate_content(
+                    model="gemini-3.8-flash",
+                    contents=prompt
+                )
 
-            st.subheader("✨ AI-Generated Business Insights")
-            st.write(result)
+                result = response.text
 
-            st.session_state["ai_business_insights"] = result
+            if result:
+                st.subheader("✨ AI-Generated Business Insights")
+                st.markdown(result)
 
-        except requests.exceptions.ConnectionError:
-            st.error("Ollama is not running. Please start Ollama.")
+                st.session_state["ai_business_insights"] = result
+            else:
+                st.warning("Gemini returned an empty response. Please try again.")
 
-        except requests.exceptions.RequestException as error:
-            st.error(f"AI request failed: {error}")
+        except Exception as error:
+            st.error("Unable to generate AI insights.")
+            st.caption(f"Error details: {error}")
 
 st.divider()
 
-# Download summary
+# Download Business Summary
 st.header("📥 Download Business Summary")
 
 summary = f"""
@@ -153,6 +165,7 @@ Total Orders: {orders}
 Total Customers: {customers}
 
 Best Selling Product: {best_product}
+Lowest Selling Product: {lowest_product}
 Best Performing Category: {best_category}
 
 Product Sales:

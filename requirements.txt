@@ -6,3 +6,4 @@ duckdb
 openpyxl
 reportlab
 requests
+google-genai

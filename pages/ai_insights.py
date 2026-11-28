@@ -124,33 +124,26 @@ if st.button("✨ Generate AI Insights"):
         Do not invent facts, figures, or statistics.
         Clearly identify suggestions as recommendations.
         """
+try:
+    client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
 
-        try:
-            with st.spinner("Gemini AI is analysing your business data..."):
+    response = client.models.generate_content(
+        model="gemini-3.5-flash-lite",
+        contents=prompt
+    )
 
-                client = genai.Client(
-                    api_key=st.secrets["GEMINI_API_KEY"]
-                )
+    result = response.text
 
-                response = client.models.generate_content(
-                    model="gemini-3.8-flash",
-                    contents=prompt
-                )
+    if result:
+        st.success("AI insights generated successfully!")
+        st.markdown(result)
+    else:
+        st.warning("Gemini returned an empty response.")
 
-                result = response.text
-
-            if result:
-                st.subheader("✨ AI-Generated Business Insights")
-                st.markdown(result)
-
-                st.session_state["ai_business_insights"] = result
-            else:
-                st.warning("Gemini returned an empty response. Please try again.")
-
-        except Exception as error:
-            st.error("Unable to generate AI insights.")
-            st.caption(f"Error details: {error}")
-
+except Exception as e:
+    st.error("Unable to generate AI insights.")
+    st.caption(f"Error details: {e}")
+        
 st.divider()
 
 # Download Business Summary

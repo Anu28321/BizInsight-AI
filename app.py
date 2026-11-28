@@ -12,6 +12,7 @@ with open("assets/style.css", encoding="utf-8") as f:
         f"<style>{f.read()}</style>",
         unsafe_allow_html=True
     )
+    
 dashboard = st.Page(
     "pages/dashboard.py",
     title="Dashboard",

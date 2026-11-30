@@ -320,3 +320,23 @@ The platform provides interactive analytics, predictive capabilities, data explo
 ---
 
 **Built with Python, Machine Learning, Streamlit, and Gemini AI.** 🚀
+## 📸 Project Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard1.png)
+![Dashboard](screenshots/dashboard2.png)
+
+### Sales Analytics
+![Sales Analytics](screenshots/sales1.png)
+![Sales Analytics](screenshots/sales2.png)
+
+### Forecasting
+![Forecasting](screenshots/forecasting1.png)
+![Forecasting](screenshots/forecasting2.png)
+![Forecasting](screenshots/forecasting3.png)
+
+### Gemini AI Insights
+![Gemini AI](screenshots/gemini-ai.png)
+
+### User Authentication
+![Authentication](screenshots/authentication.png)
